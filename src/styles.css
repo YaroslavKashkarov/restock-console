@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f9fafb;
+  color: #1f2937;
+}
+
+/* Low stock indicator */
+.low-stock-badge {
+  @apply inline-block w-2 h-2 bg-red-500 rounded-full ml-1;
+}
+
+/* Table styling */
+table {
+  @apply w-full border-collapse;
+}
+
+th {
+  @apply bg-gray-100 px-4 py-3 text-left text-sm font-semibold text-gray-900 border-b border-gray-200;
+}
+
+td {
+  @apply px-4 py-3 border-b border-gray-200 text-sm;
+}
+
+tr:hover {
+  @apply bg-gray-50;
+}
+
+/* Low stock row highlighting */
+tr.low-stock {
+  @apply bg-red-50;
+}
+
+tr.low-stock:hover {
+  @apply bg-red-100;
+}
+
+/* Buttons */
+button {
+  @apply px-4 py-2 rounded font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-900 hover:bg-gray-300;
+}
+
+.btn-sm {
+  @apply px-2 py-1 text-xs;
+}
+
+/* Input styling */
+input[type="text"],
+select {
+  @apply px-3 py-2 border border-gray-300 rounded bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+/* Header styling */
+header {
+  @apply bg-white border-b border-gray-200 shadow-sm;
+}
+
+.header-content {
+  @apply max-w-7xl mx-auto px-4 py-4 flex items-center justify-between;
+}
+
+/* Main content */
+main {
+  @apply max-w-7xl mx-auto px-4 py-6;
+}
+
+/* Pagination */
+.pagination {
+  @apply flex items-center justify-center gap-2 mt-6;
+}
+
+.pagination button {
+  @apply px-3 py-1 border border-gray-300 rounded hover:bg-gray-100;
+}
+
+.pagination button.active {
+  @apply bg-blue-600 text-white border-blue-600;
+}
+
+.pagination button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Product grid on product page */
+.product-images {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.product-image {
+  @apply w-full h-auto object-cover rounded border border-gray-200;
+}
+
+/* Reviews section */
+.reviews-section {
+  @apply mt-8;
+}
+
+.review-item {
+  @apply border-b border-gray-200 py-4 last:border-b-0;
+}
+
+.review-rating {
+  @apply text-yellow-400 font-bold;
+}
+
+/* Logistics block */
+.logistics-block {
+  @apply bg-gray-50 p-4 rounded border border-gray-200 mt-6;
+}
+
+.logistics-block h3 {
+  @apply font-semibold mb-3 text-gray-900;
+}
+
+.logistics-item {
+  @apply py-2 text-sm;
+}
+
+.logistics-label {
+  @apply font-medium text-gray-700;
+}
+
+/* Loading and error states */
+.loading {
+  @apply flex items-center justify-center py-12;
+}
+
+.error {
+  @apply bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded;
+}
+
+/* Toolbar counter */
+.toolbar-counter {
+  @apply bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  th, td {
+    @apply px-2 py-2 text-xs;
+  }
+  
+  .header-content {
+    @apply flex-col gap-2;
+  }
+  
+  table {
+    @apply text-xs;
+  }
+}
