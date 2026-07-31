@@ -1,1 +1,104 @@
-<p>product-list works!</p>
+<div class="product-list-container">
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <input type="text" placeholder="Search by product name..." [(ngModel)]="searchInputValue"
+        (ngModelChange)="onSearchChange($event)" class="search-input" />
+
+      <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()" class="category-select">
+        <option value="">All Categories</option>
+        <option *ngFor="let category of categories" [value]="category.slug">
+          {{ category.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="toolbar-right" *ngIf="lowStockCount > 0">
+      <span class="low-stock-indicator">
+        <span class="low-stock-badge"></span>
+        {{ lowStockCount }} item(s) running out
+      </span>
+    </div>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading">
+    <span>Loading products...</span>
+  </div>
+
+  <!-- Products table -->
+  <div *ngIf="!loading && products.length > 0" class="table-wrapper">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>Thumbnail</th>
+          <th>Name</th>
+          <th>Brand</th>
+          <th>Category</th>
+          <th>Unit Price</th>
+          <th>In Stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products" [class.low-stock]="isLowStock(product)" class="product-row">
+          <td class="thumbnail-cell">
+            <img [src]="product.thumbnail" [alt]="product.title" class="thumbnail-image" />
+          </td>
+          <td class="name-cell">
+            <a [routerLink]="['/product', product.id]" class="product-link">
+              <div class="product-title">{{ product.title }}</div>
+              <div class="product-sku">SKU: {{ product.sku }}</div>
+            </a>
+          </td>
+          <td>{{ product.brand }}</td>
+          <td>{{ product.category }}</td>
+          <td class="price-cell">${{ product.price.toFixed(2) }}</td>
+          <td class="stock-cell">
+            <span class="stock-value">{{ product.stock }}</span>
+            <span *ngIf="isLowStock(product)" class="low-stock-badge"></span>
+          </td>
+          <td class="action-cell">
+            <button (click)="addToOrder(product, $event)" class="btn-primary btn-sm">
+              Add to Order
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && products.length === 0" class="empty-state">
+    <p>No products found. Try adjusting your search or filters.</p>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!loading && totalPages > 1" class="pagination">
+    <button (click)="goToPage(1)" [disabled]="currentPage === 1" class="pagination-btn">
+      First
+    </button>
+
+    <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1" class="pagination-btn">
+      Previous
+    </button>
+
+    <button *ngFor="let page of pageNumbers" (click)="goToPage(page)" [class.active]="currentPage === page"
+      class="pagination-btn">
+      {{ page }}
+    </button>
+
+    <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages" class="pagination-btn">
+      Next
+    </button>
+
+    <button (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages" class="pagination-btn">
+      Last
+    </button>
+  </div>
+</div>

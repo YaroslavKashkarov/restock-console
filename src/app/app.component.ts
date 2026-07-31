@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {RouterOutlet, RouterLink} from '@angular/router';
-
+import {OrderService} from './services/order.service';
 
 @Component({
   selector: 'app-root',

@@ -1,10 +1,10 @@
 import {Component, OnInit, OnDestroy} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule} from '@angular/forms';
-import {ActivatedRoute, Router, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {Subject, takeUntil} from 'rxjs';
-import {ProductService} from '../../services/product.service.js';
-import {OrderService} from '../../services/order.service.service';
+import {ProductService} from '../../services/product.service';
+import {OrderService} from '../../services/order.service';
 import {ProductModel, Review} from '../../models/product.model';
 
 @Component({
