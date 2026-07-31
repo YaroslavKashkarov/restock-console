@@ -1,1 +1,155 @@
-<p>product-detail works!</p>
+<div class="product-detail-container">
+  <!-- Back button -->
+  <button (click)="goBack()" class="back-button">
+    ← Back to List
+  </button>
+
+  <!-- Error message -->
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <!-- Loading state -->
+  <div *ngIf="loading" class="loading">
+    <span>Loading product details...</span>
+  </div>
+
+  <!-- Product details -->
+  <div *ngIf="!loading && product" class="product-detail">
+    <div class="product-grid">
+      <!-- Images section -->
+      <div class="images-section">
+        <div class="main-image">
+          <img [src]="product.images[selectedImageIndex]" [alt]="product.title" class="product-image" />
+        </div>
+
+        <div *ngIf="product.images.length > 1" class="thumbnail-gallery">
+          <button *ngFor="let image of product.images; let i = index" (click)="selectImage(i)"
+            [class.active]="selectedImageIndex === i" class="thumbnail-btn">
+            <img [src]="image" [alt]="'Image ' + (i + 1)" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Details section -->
+      <div class="details-section">
+        <!-- Header info -->
+        <div class="header-info">
+          <h1 class="product-title">{{ product.title }}</h1>
+          <p class="product-brand">Brand: <strong>{{ product.brand }}</strong></p>
+          <p class="product-sku">SKU: <strong>{{ product.sku }}</strong></p>
+        </div>
+
+        <!-- Price and stock -->
+        <div class="price-stock-section">
+          <div class="price">
+            <span class="label">Price:</span>
+            <span class="value">${{ product.price.toFixed(2) }}</span>
+          </div>
+
+          <div class="stock" [class.low-stock]="isLowStock()">
+            <span class="label">In Stock:</span>
+            <span class="value">
+              {{ product.stock }}
+              <span *ngIf="isLowStock()" class="low-stock-badge"></span>
+            </span>
+          </div>
+
+          <div class="availability" [class.low-stock]="isLowStock()">
+            <span class="label">Status:</span>
+            <span class="value">{{ product.availabilityStatus }}</span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="description-section">
+          <h3>Description</h3>
+          <p>{{ product.description }}</p>
+        </div>
+
+        <!-- Add to order button -->
+        <button (click)="addToOrder()" class="btn-add-to-order">
+          Add to Order
+        </button>
+
+        <!-- Logistics block -->
+        <div class="logistics-block">
+          <h3>Logistics Information</h3>
+
+          <div class="logistics-item">
+            <span class="label">Weight:</span>
+            <span class="value">{{ product.weight }} kg</span>
+          </div>
+
+          <div class="logistics-item">
+            <span class="label">Dimensions:</span>
+            <span class="value">
+              {{ product.dimensions.width }} × {{ product.dimensions.height }} × {{ product.dimensions.depth }} cm
+            </span>
+          </div>
+
+          <div class="logistics-item">
+            <span class="label">Shipping:</span>
+            <span class="value">{{ product.shippingInformation }}</span>
+          </div>
+
+          <div class="logistics-item">
+            <span class="label">Return Policy:</span>
+            <span class="value">{{ product.returnPolicy }}</span>
+          </div>
+
+          <div class="logistics-item">
+            <span class="label">Warranty:</span>
+            <span class="value">{{ product.warrantyInformation }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews section -->
+    <div class="reviews-section">
+      <div class="reviews-header">
+        <h2>Reviews</h2>
+        <div class="reviews-meta">
+          <span *ngIf="product.rating && product.rating > 0" class="rating">
+            <span class="rating-stars">{{ getRatingStars(product.rating) }}</span>
+            <span class="rating-value">{{ product.rating }}/5</span>
+            <span class="review-count">({{ product.reviews.length }} reviews)</span>
+          </span>
+          <span *ngIf="!product.rating || product.rating === 0" class="no-rating">
+            No reviews yet
+          </span>
+        </div>
+      </div>
+
+      <!-- Sort toggle -->
+      <div *ngIf="product.reviews.length > 0" class="sort-controls">
+        <button (click)="toggleSortOrder()" class="sort-btn">
+          Sort: {{ sortNewestFirst ? 'Newest First' : 'Oldest First' }}
+        </button>
+      </div>
+
+      <!-- Reviews list -->
+      <div *ngIf="product.reviews.length > 0" class="reviews-list">
+        <div *ngFor="let review of sortedReviews" class="review-item">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <strong class="reviewer-name">{{ review.reviewerName }}</strong>
+              <span class="review-date">{{ review.date | date: 'short' }}</span>
+            </div>
+            <div class="review-rating">
+              <span class="rating-stars">{{ getRatingStars(review.rating) }}</span>
+              <span class="rating-value">{{ review.rating }}/5</span>
+            </div>
+          </div>
+          <p class="review-comment">{{ review.comment }}</p>
+        </div>
+      </div>
+
+      <!-- No reviews message -->
+      <div *ngIf="product.reviews.length === 0" class="no-reviews">
+        <p>No reviews yet. Be the first to review this product!</p>
+      </div>
+    </div>
+  </div>
+</div>
